@@ -57,7 +57,22 @@ h2{font:bold clamp(28px,5.1vh,46px)/1.07 Georgia,serif;color:#fff4db;letter-spac
 .scene{display:block;width:113.63%;margin-left:-6.815%;aspect-ratio:1.55;mask-image:linear-gradient(transparent,#000 12%,#000 73%,transparent);pointer-events:none}
 .tag{color:var(--y);font:bold 12px/1.5 system-ui;letter-spacing:2.5px;margin:6px 0 13px;text-transform:uppercase}
 #feed .ref .scene{max-height:22vh;object-fit:cover}
-.g h3{font-size:18px}#cap{min-height:4.5em;margin-top:12px}
+.g h3{font-size:18px}#feed #combat{padding-block:26px 74px}
+#combat .scene{height:clamp(74px,calc(100dvh - 605px),255px);object-fit:cover;object-position:center 42%}
+#combat h2{font-size:clamp(26px,4.2dvh,38px);margin-bottom:12px}
+#combat .tag{margin:0 0 5px}
+.choices{display:flex;gap:6px}
+#combat button{font-size:15px;min-height:40px;padding:0 12px}
+#auto{margin-left:auto}
+#rotation{list-style:none;padding:0;margin:10px 0}
+#rotation li{margin:0}
+#feed #rotation button{display:flex;gap:10px;align-items:center;text-align:left;width:100%;background:transparent;color:#dae6f6;border:1px solid transparent;border-bottom-color:#20304a;font:500 16px/1.26 'Segoe UI',sans-serif;padding:7px 8px;min-height:44px}
+#rotation span{font:bold 13px monospace;color:#91bfed}
+#feed #rotation [aria-current=step]{background:linear-gradient(100deg,#473827,#1c2332);border-color:#ad8950;color:#ffebbe;box-shadow:inset 3px 0 #ffda91}
+#rotation [aria-current] span{color:#ffda91}
+#feed #advance{color:#ffda91}
+@media(max-height:740px){#combat .scene,#combat .tag{display:none}#feed #rotation button{min-height:39px;font-size:15px;padding:5px}}
+
 .row{font-size:14px}.row span{background:#23509a}.active .row{animation:charge 1.2s ease-out;transform-origin:left}
 @keyframes charge{from{transform:scaleX(.1);opacity:.2}}
 @media(max-height:700px){.scene{max-height:30vh;object-fit:cover}body{font-size:16px}}
@@ -73,7 +88,10 @@ dialog footer{font-size:14px;color:#b1c9de}dialog a{color:#ffda91;white-space:no
 </style></head><body>
 <dialog id="player" aria-labelledby="cliptitle"><header><b id="cliptitle"></b><button id="closeclip">Close</button></header><div id="moviebox"></div><footer><span id="credit"></span><a id="direct" target="_blank" rel="noopener">YouTube (new tab) ↗</a></footer></dialog><main id="feed"  tabindex="0">
 <section><video id="film" playsinline muted poster="poster.jpg" data-src="opening.mp4"></video><div id="cover"><button id="start">Begin ↓</button><button id="sound">Sound off</button><button id="replay">Replay</button></div></section>
-<section><div><h2>One cast, four effects</h2><p>Choose an encounter to replay a possible sequence with the full build.</p><button id="pack">Packs</button> <button id="boss">Bosses</button><p id="cap" aria-live="polite"></p></div></section>
+<section id="combat"><div><h2>Combat rotation</h2>
+<div class="choices"><button id="pack">Packs</button><button id="boss">Bosses</button><button id="auto">Pause</button></div>
+<ol id="rotation" aria-label="Combat steps"></ol>
+<button id="advance">Next step →</button></div></section>
 </main>
 <div id="prog" aria-hidden="true"></div>
 <nav id="nav" aria-label="Cards"><button id="prev" aria-label="Previous card">↑</button><button id="next" aria-label="Next card">↓</button></nav>
@@ -125,7 +143,23 @@ addEventListener('keydown',e=>{if($('player').open)return;const d={ArrowDown:1,A
 const K='teravolt-swipe';let D=[];try{D=JSON.parse(localStorage.getItem(K))||[]}catch{}
 const B=[...document.querySelectorAll('.done')],paint=()=>B.forEach(b=>{const o=D.includes(b.id);b.textContent=o?'✓ Done (tap to undo)':'Done';b.setAttribute('aria-pressed',o)});
 B.forEach((b,i)=>b.onclick=()=>{const o=D.includes(b.id);D=o?D.filter(x=>x!==b.id):[...D,b.id];try{localStorage.setItem(K,JSON.stringify(D))}catch{}paint();if(!o)setTimeout(()=>go(i+3),250)});paint();
-function scenario(boss){return boss?[[0,'Dodge first. Cast Mana Tempest, then drop Orbs next to the boss','orb'],[2,'Arc, Arc, Arc. Each hit can shock','arc'],[4,'If Arc crits, a free Lightning Bolt can drop','crit'],[6,'Crits can also call an Elemental Storm','storm'],[9,'Orbs gone? Drop new ones next to the boss','orb'],[12,'Keep shocking. Lightning Conduit may cast itself','conduit'],[15,'Dodge, then go back to Arc','arc']]:[[0,'Drop an Orb of Storms near the pack','orb'],[1,'Arc the pack. It chains and can shock','arc'],[2,'If Arc crits, a free Lightning Bolt can drop','crit'],[3,'Crits can also call an Elemental Storm','storm'],[4,'Keep moving. Conduit rarely fires in packs','arc']]}
+function scenario(boss){
+ return boss?[
+ ['Dodge, then cast Mana Tempest.','mana'],
+ ['Place Orb of Storms by the boss.','orb'],
+ ['Cast Arc repeatedly to build shocks.','arc'],
+ ['Crits can trigger bolts and storms.','storm'],
+ ['Replace Orbs when they expire.','orb'],
+ ['Enough shocks can trigger Conduit.','conduit'],
+ ['Dodge, then resume casting Arc.','arc']
+ ]:[
+ ['Drop Orb of Storms near the pack.','orb'],
+ ['Cast Arc to chain through enemies.','arc'],
+ ['A crit can call a Lightning Bolt.','crit'],
+ ['Crits can also start an Elemental Storm.','storm'],
+ ['Move on. Conduit rarely fires in packs.','arc']
+ ]
+}
 const atlas=new Image();atlas.src="atlas.png";
 const ids=[0,2,0,1,2,3,4,5,6,7,8,1,6,3,5,2,7,8];
 let mode=1,clock=0,which=-1,epoch=0;
@@ -136,14 +170,14 @@ C.forEach((s,i)=>{
 });
 
 const clips=[
-[1,'VQZ-LN-uRB0',1140,'Spark • Map showcase','Warlug'],
-[3,'ozg8VvY2jqc',825,'Arc • Stormweaver combat','ExiledRatLord'],
-[9,'ozg8VvY2jqc',0,'Lightning Conduit • Bosses','ExiledRatLord']
+[1,'VQZ-LN-uRB0',12,21,'Spark • Boss fight','Warlug'],
+[3,'ozg8VvY2jqc',27,36,'Arc • Stormweaver combat','ExiledRatLord'],
+[9,'ozg8VvY2jqc',10,18,'Lightning Conduit • Bosses','ExiledRatLord']
 ];
 const modal=$('player');
-for(const [step,id,start,title,creator] of clips){
+for(const [step,id,start,end,title,creator] of clips){
  const button=document.createElement('button');
- button.setAttribute('aria-label','Watch gameplay for '+title);button.className='watch';button.textContent='▶ Gameplay';button.setAttribute('aria-haspopup','dialog');
+ button.setAttribute('aria-label','Watch gameplay for '+title);button.className='watch';button.textContent='▶ Gameplay · '+(end-start)+'s';button.setAttribute('aria-haspopup','dialog');
  $('step'+step).after(button);
  button.onclick=()=>{
   $('cliptitle').textContent=title;
@@ -152,26 +186,47 @@ for(const [step,id,start,title,creator] of clips){
   const frame=document.createElement('iframe');
   frame.title=title;frame.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';frame.allowFullscreen=true;
   frame.referrerPolicy='strict-origin-when-cross-origin';
-  frame.src='https://www.youtube-nocookie.com/embed/'+id+'?start='+start+'&autoplay=1&mute=1&rel=0&playsinline=1';
+  frame.src='https://www.youtube-nocookie.com/embed/'+id+'?start='+start+'&end='+end+'&autoplay=1&mute=1&rel=0&playsinline=1';
   $('moviebox').replaceChildren(frame);modal.showModal()
  }
 }
-$('closeclip').onclick=()=>{ moviebox.replaceChildren();modal.close() };
+$('closeclip').onclick=()=>{ $('moviebox').replaceChildren();modal.close() };
 modal.onclose=()=>$('moviebox').replaceChildren();
 $('start').onclick=()=>go(1);
 $('sound').onclick=()=>{let v=$('film');v.muted=!v.muted;if(!v.muted)v.currentTime=0;v.play();$('sound').textContent=v.muted?'Sound off':'Sound on'};
 $('replay').onclick=()=>{$('film').currentTime=0;$('film').play()};
-function run(b){
- mode=1;clock=performance.now();$('pack').setAttribute('aria-pressed',!b);$('boss').setAttribute('aria-pressed',b);
- beats=scenario(b).map(([time,msg,key])=>[time*(b?1:2.5),msg,key]);beat=-1
+let beats=[],beat=0,playing=false;
+function focusStep(n,play){
+ beat=n;playing=play&&n<beats.length-1;clock=epoch=performance.now();
+ mode=({mana:6,orb:1,arc:2,crit:5,storm:4,conduit:8})[beats[n][1]];
+ [...$('rotation').children].forEach((li,i)=>{
+  if(i===n)li.firstChild.setAttribute('aria-current','step');
+  else li.firstChild.removeAttribute('aria-current')
+ });
+ $('auto').textContent=playing?'Pause':n===beats.length-1?'Replay':'Play';
+ $('advance').textContent=n===beats.length-1?'First step ↺':'Next step →';
 }
-let beats=[],beat=-1;
+$('rotation').addEventListener('pointerdown',()=>{if(playing)focusStep(beat,false)});
+function run(b){
+
+ $('pack').setAttribute('aria-pressed',!b);$('boss').setAttribute('aria-pressed',b);
+ beats=scenario(b);
+ $('rotation').replaceChildren(...beats.map(([line],i)=>{
+  const li=document.createElement('li'),btn=document.createElement('button');
+  btn.innerHTML='<span>0'+(i+1)+'</span>'+line;
+  btn.onclick=()=>focusStep(i,false);li.append(btn);return li
+ }));
+ focusStep(0,!still)
+}
 $('pack').onclick=()=>run(false);$('boss').onclick=()=>run(true);
+$('auto').onclick=()=>focusStep(beat===beats.length-1?0:beat,!playing);
+$('advance').onclick=()=>focusStep((beat+1)%beats.length,false);
+run(false);
 function draw(now){
- if(which!==cur){which=cur;epoch=now;C.forEach((s,i)=>s.classList.toggle('active',i===cur));if(cur===1)run(false)}
+ if(which!==cur){which=cur;epoch=now;C.forEach((s,i)=>s.classList.toggle('active',i===cur));if(cur===1)focusStep(beat,playing)}
  if(!cur||!atlas.naturalWidth)return;
  let t=(now-epoch)/1000,id=ids[cur];
- if(cur===1){let n=beats.findLastIndex(a=>a[0]<=(now-clock)/1000);if(n>=0&&n!==beat){beat=n;$('cap').textContent=beats[n][1];mode=({orb:1,arc:2,crit:5,storm:4,conduit:8})[beats[n][2]];epoch=now}id=mode}
+ if(cur===1){if(playing&&now-clock>=5000){focusStep(beat+1,true);t=0}id=mode}
  if(still)t=1.2;
  let x=C[cur].querySelector('canvas').getContext('2d'),{sin,cos,PI}=Math;
  x.globalCompositeOperation='source-over';x.drawImage(atlas,512*(id%3)+4,341*Math.floor(id/3)+5,504,330,0,0,768,496);
