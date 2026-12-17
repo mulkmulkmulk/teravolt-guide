@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Teravolt lightning mage guide</title>
-<meta name="claude:search" content="A swipeable Path of Exile 2 1.0 build guide for an Arc and Archmage Stormweaver Sorceress, one short step per full-screen card like a vertical video feed. Players swipe or tap Done through nine steps from level 1 to endgame, then cards for gem links, Spirit, Ascendancy, gear, rotation and fixes. A lightning battle video plays behind a giant animated title, and more clips play behind key cards. Also: PoE2 lightning mage checklist.">
+<meta name="description" content="Teravolt • A nine-step PoE2 lightning mage guide with an interactive combat demo and selected gameplay videos.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@500;700&display=swap">
+
 <style>
 :root{color-scheme:light;--y:#ffe11a;--ink:#10242e;--r:#d5123a}
 *{box-sizing:border-box;min-width:0}
@@ -37,24 +37,43 @@ button{font:700 18px Barlow,sans-serif;min-height:48px;padding:0 24px;border:0;b
 @keyframes shine{0%{background-position:120% 0}55%,100%{background-position:-60% 0}}
 @keyframes strike{0%{opacity:0;transform:translateY(-40%) scaleY(.4)}3%{opacity:1;transform:none}16%{opacity:.75}30%,100%{opacity:0;transform:none}}
 @keyframes up{to{transform:translateY(-8px)}}
+body{background:radial-gradient(ellipse at top,#16345b,#020611 80%);font:17px/1.45 'Segoe UI',sans-serif;--y:#ffda91;--ink:#07101f}
+#feed{height:100dvh;max-width:620px;margin:auto;scrollbar-width:none;box-shadow:0 0 80px #0009}
+#feed section{background:#070e1c;color:#e4edf9;padding:30px 6% 88px;position:relative;overflow:visible}
+#feed section>div{max-width:100%;position:relative;z-index:1}
+#feed .v:after,.art{display:none}
+#feed section:first-child{padding:0;display:block;height:100%;overflow:hidden}
+#film{width:100%;height:100%;object-fit:contain;display:block}
+#cover{position:absolute;bottom:5%;left:5%;width:90%;display:flex;gap:8px}
+#feed button,#nav button{background:#12233b;color:#e5f4ff;border:1px solid #71829a;border-radius:4px;padding:0 15px;font:600 16px system-ui}
+#feed .done,#feed #start,#feed button[aria-pressed=true]{background:var(--y);color:#091223;border-color:transparent}
+#feed button:hover,#nav button:hover{filter:brightness(1.25)}
+#prog{max-width:580px;margin:auto;top:max(12px,env(safe-area-inset-top))}
+#prog i{height:3px;background:#48607c}#prog i.on{background:var(--y)}
+#nav{bottom:max(14px,env(safe-area-inset-bottom));right:max(15px,50% - 292px)}
+#nav button{width:45px;padding:0;font-size:23px}
+h2{font:bold clamp(28px,5.1vh,46px)/1.07 Georgia,serif;color:#fff4db;letter-spacing:-.03em}
+.when{color:#97d7ff;border-top:1px solid #324461;font-size:16px}
+.scene{display:block;width:113.63%;margin-left:-6.815%;aspect-ratio:1.55;mask-image:linear-gradient(transparent,#000 12%,#000 73%,transparent);pointer-events:none}
+.tag{color:var(--y);font:bold 12px/1.5 system-ui;letter-spacing:2.5px;margin:6px 0 13px;text-transform:uppercase}
+#feed .ref .scene{max-height:22vh;object-fit:cover}
+.g h3{font-size:18px}#cap{min-height:4.5em;margin-top:12px}
+.row{font-size:14px}.row span{background:#23509a}.active .row{animation:charge 1.2s ease-out;transform-origin:left}
+@keyframes charge{from{transform:scaleX(.1);opacity:.2}}
+@media(max-height:700px){.scene{max-height:30vh;object-fit:cover}body{font-size:16px}}
+@media(min-width:650px){#feed section{padding-inline:37px}}
+
+#feed .watch{margin:0 0 0 8px;color:#a8e1ff;border-color:#427291;padding:0 10px;font-size:14px}
+dialog{background:#091222;color:#eff5ff;border:1px solid #576b86;border-radius:12px;padding:14px;width:min(94vw,900px);max-width:96vw}
+dialog::backdrop{background:#010511ed}
+dialog header,dialog footer{display:flex;align-items:center;justify-content:space-between;gap:12px}
+dialog button{background:#193154;border-radius:6px;padding:0 14px}
+dialog iframe{display:block;width:100%;aspect-ratio:16/9;min-height:200px;border:none;background:#000;margin:12px 0}
+dialog footer{font-size:14px;color:#b1c9de}dialog a{color:#ffda91;white-space:nowrap}
 </style></head><body>
-<main id="feed" tabindex="0">
-<section class="v"><video muted loop playsinline preload="none" poster="video/hero.jpg" style="--f:40" data-src="video/battle.mp4" aria-hidden="true"></video><div class="god"><h1 aria-label="Become the storm god"><small>Become the</small><b>Storm</b><b>God</b></h1>
-<svg viewBox="0 0 400 300" aria-hidden="true"><path d="M250 0L150 118L206 112L120 300L300 92L238 100L318 0Z"/></svg>
-<p><strong>Path of Exile 2 lightning mage.</strong> Nine steps. Zero mercy.</p><p class="up">↑ Swipe up</p><p class="small">Flashing lights</p></div></section>
-<section class="ink"><div>
-<svg class="art" style="height:clamp(170px,38vh,320px)" viewBox="60 130 520 380" role="img" aria-label="A mage casting lightning at a giant boss">
-<path d="M60 130H580V150Q520 205 450 170Q380 225 310 170Q240 215 170 172Q110 200 60 160Z" fill="#3d6b7e"/>
-<path d="M410 500Q395 380 430 340Q420 300 400 268Q440 290 455 312Q475 300 498 312Q515 288 552 268Q534 302 524 340Q565 385 548 500Z" fill="#29566a"/><path d="M452 345l18 8-18 6zM504 345l-18 8 18 6z" fill="#ff4d6d"/>
-<g class="b" fill="none" stroke-linejoin="round"><path d="M172 352L225 330L238 362L300 326L314 366L370 338L386 382L432 366" stroke="#ffe11a" stroke-width="10"/><path d="M172 352L225 330L238 362L300 326L314 366L370 338L386 382L432 366" stroke="#fff" stroke-width="3"/></g>
-<path class="b" d="M395 175L352 262L382 258L350 350L428 238L396 242L426 175Z" fill="#ffe11a"/>
-<g class="b" fill="none" stroke="#9fe8ff" stroke-width="5"><ellipse cx="478" cy="465" rx="94" ry="22"/><path d="M400 460l10-44 10 22 12-52M550 462l-8-50 14 14-4-44"/></g>
-<g class="b"><path d="M505 160L440 285L484 278L436 420L572 248L526 254L566 160Z" fill="#fff"/><path d="M514 172L462 272L500 267L462 375L548 262L508 266L550 172Z" fill="#ffe11a"/></g>
-<path d="M176 350L150 500" stroke="#ffe11a" stroke-width="5"/><circle cx="176" cy="350" r="11" fill="#fff"/>
-<path d="M62 500Q84 420 92 388Q100 362 120 364Q136 366 140 392L170 372L176 384L142 420Q148 460 160 500Z" fill="#e3173e"/><path d="M94 366Q96 328 120 326Q144 330 140 366Q118 378 94 366Z" fill="#e3173e"/><path d="M116 340Q138 338 138 362Q124 368 114 362Z" fill="#07131a"/></svg>
-<h2>One button, four lightnings</h2>
-<p id="cap" aria-live="polite" style="min-height:2.8em">You only cast Arc. Tap to see what happens next.</p>
-<button id="cast">Cast Arc</button></div></section>
+<dialog id="player" aria-labelledby="cliptitle"><header><b id="cliptitle"></b><button id="closeclip">Close</button></header><div id="moviebox"></div><footer><span id="credit"></span><a id="direct" target="_blank" rel="noopener">YouTube ↗</a></footer></dialog><main id="feed"  tabindex="0">
+<section><video id="film" playsinline muted poster="poster.jpg" data-src="opening.mp4"></video><div id="cover"><button id="start">Begin ↓</button><button id="sound">Sound off</button><button id="replay">Replay</button></div></section>
+<section><div><h2>One cast, four effects</h2><p>Choose an encounter to replay a possible sequence with the full build.</p><button id="pack">Packs</button> <button id="boss">Bosses</button><p id="cap" aria-live="polite"></p></div></section>
 </main>
 <div id="prog" aria-hidden="true"></div>
 <nav id="nav" aria-label="Cards"><button id="prev" aria-label="Previous card">↑</button><button id="next" aria-label="Next card">↓</button></nav>
@@ -84,8 +103,7 @@ const S=[
 ['Free the giant bolt','Put Lightning Conduit inside Cast on Elemental Ailment. Your shocks cast it for you.','Needs about 210 Spirit. Done!']];
 art.splice(5,3,art[7],art[5],art[6]);
 const col=['','white','red','','ink','white','','red','ink'];
-const vid=n=>`<video muted loop playsinline preload="none" poster="video/${n}.jpg" style="--f:${{arc:80,storms:66,crit:76,conduit:46,end:36}[n]}" data-src="video/${n}.mp4" aria-hidden="true"></video>`,clip={2:'arc',4:'storms',5:'crit',8:'conduit'};
-const card=(c,h,n)=>n?`<section class="v">${vid(n)}<div>${h}</div></section>`:`<section class="${c}"><div>${h}</div></section>`;
+const clip={},card=(c,h)=>`<section><div>${h}</div></section>`;
 const gem=(n,t)=>`<h3>${n}</h3><p>${t}</p>`;
 F.insertAdjacentHTML('beforeend',S.map((s,i)=>card(col[i],`${clip[i]?"":`<svg class="art" viewBox="0 0 160 120" aria-hidden="true">${art[i]}</svg>`}<h2>${i+1}. ${s[0]}</h2><p>${s[1]}</p><p class="when">${s[2]}</p><button class="done" id="step${i+1}" aria-pressed="false">Done</button>`,clip[i])).join('')
 +card('ink g','<h2>Gems you press</h2>'+gem('Arc','Considered Casting, Lightning Mastery, Deliberation, Lightning Attunement, Unleash II')+gem('Orb of Storms',"Considered Casting, Deliberation, Unleash II, Overabundance II, Esh's Radiance")+gem('Mana Tempest','Efficiency II, Rapid Casting II')+'<p style="margin-top:18px"><b>Never on Arc:</b> Controlled Destruction (no crits) or Elemental Focus (no shocks).</p>')
@@ -103,10 +121,75 @@ const play=()=>C.forEach((c,i)=>{const v=c.querySelector('video');if(!v)return;i
 let last=-1;const see=()=>{mark();if(cur!==last){last=cur;play()}};
 F.addEventListener('scroll',see,{passive:true});see();
 $('next').onclick=()=>go(cur+1);$('prev').onclick=()=>go(cur-1);$('top').onclick=()=>go(0);
-addEventListener('keydown',e=>{const d={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();go(cur+d)}});
+addEventListener('keydown',e=>{if($('player').open)return;const d={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();go(cur+d)}});
 const K='teravolt-swipe';let D=[];try{D=JSON.parse(localStorage.getItem(K))||[]}catch{}
 const B=[...document.querySelectorAll('.done')],paint=()=>B.forEach(b=>{const o=D.includes(b.id);b.textContent=o?'✓ Done (tap to undo)':'Done';b.setAttribute('aria-pressed',o)});
 B.forEach((b,i)=>b.onclick=()=>{const o=D.includes(b.id);D=o?D.filter(x=>x!==b.id):[...D,b.id];try{localStorage.setItem(K,JSON.stringify(D))}catch{}paint();if(!o)setTimeout(()=>go(i+3),250)});paint();
-const T=['Arc chains and shocks everything.','Crit! A free Lightning Bolt drops.','The crit drops an Elemental Storm too.','Enough shocks: the giant bolt casts itself.'],G=[...document.querySelectorAll('.b')];let t=[];
-$('cast').onclick=()=>{t.forEach(clearTimeout);G.forEach(g=>g.classList.add('off'));t=T.map((c,i)=>setTimeout(()=>{G[i].classList.remove('off');$('cap').textContent=c},i*1300))};
+function scenario(boss){return boss?[[0,'Dodge first. Cast Mana Tempest, then drop Orbs next to the boss','orb'],[2,'Arc, Arc, Arc. Each hit can shock','arc'],[4,'If Arc crits, a free Lightning Bolt can drop','crit'],[6,'Crits can also call an Elemental Storm','storm'],[9,'Orbs gone? Drop new ones next to the boss','orb'],[12,'Keep shocking. Lightning Conduit may cast itself','conduit'],[15,'Dodge, then go back to Arc','arc']]:[[0,'Drop an Orb of Storms near the pack','orb'],[1,'Arc the pack. It chains and can shock','arc'],[2,'If Arc crits, a free Lightning Bolt can drop','crit'],[3,'Crits can also call an Elemental Storm','storm'],[4,'Keep moving. Conduit rarely fires in packs','arc']]}
+const atlas=new Image();atlas.src="atlas.png";
+const ids=[0,2,0,1,2,3,4,5,6,7,8,1,6,3,5,2,7,8];
+let mode=1,clock=0,which=-1,epoch=0;
+C.forEach((s,i)=>{
+ if(!i)return;
+ s.className=i>10?'ref '+(i===11||i===12?'g':''):'';
+ let d=s.querySelector('div');d.insertAdjacentHTML('afterbegin','<canvas class="scene" width="768" height="496" aria-hidden="true"></canvas><div class="tag">◆ &nbsp; '+(i===1?'Combat simulator':i<11?'Stormweaver &nbsp; / &nbsp; '+String(i-1).padStart(2,'0')+' of 09':'Field notes &nbsp; / &nbsp; 0'+(i-10))+'</div>');
+});
+
+const clips=[
+[1,'VQZ-LN-uRB0',1140,'Spark • Map showcase','Warlug'],
+[3,'ozg8VvY2jqc',825,'Arc • Stormweaver combat','ExiledRatLord'],
+[9,'ozg8VvY2jqc',0,'Lightning Conduit • Bosses','ExiledRatLord']
+];
+const modal=$('player');
+for(const [step,id,start,title,creator] of clips){
+ const button=document.createElement('button');
+ button.className='watch';button.textContent='▶ Gameplay';button.setAttribute('aria-haspopup','dialog');
+ $('step'+step).after(button);
+ button.onclick=()=>{
+  $('cliptitle').textContent=title;
+  $('credit').textContent=creator+' · Earlier patch · Example build';
+  $('direct').href='https://www.youtube.com/watch?v='+id+'&t='+start+'s';
+  const frame=document.createElement('iframe');
+  frame.title=title;frame.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';frame.allowFullscreen=true;
+  frame.referrerPolicy='strict-origin-when-cross-origin';
+  frame.src='https://www.youtube-nocookie.com/embed/'+id+'?start='+start+'&autoplay=1&rel=0&playsinline=1';
+  $('moviebox').replaceChildren(frame);modal.showModal()
+ }
+}
+$('closeclip').onclick=()=>modal.close();
+modal.onclose=()=>$('moviebox').replaceChildren();
+$('start').onclick=()=>go(1);
+$('sound').onclick=()=>{let v=$('film');v.muted=!v.muted;if(!v.muted)v.currentTime=0;v.play();$('sound').textContent=v.muted?'Sound off':'Sound on'};
+$('replay').onclick=()=>{$('film').currentTime=0;$('film').play()};
+function run(b){
+ mode=1;clock=performance.now();$('pack').setAttribute('aria-pressed',!b);$('boss').setAttribute('aria-pressed',b);
+ beats=scenario(b).map(([time,msg,key])=>[time*(b?1:2.5),msg,key]);beat=-1
+}
+let beats=[],beat=-1;
+$('pack').onclick=()=>run(false);$('boss').onclick=()=>run(true);
+function draw(now){
+ if(which!==cur){which=cur;epoch=now;C.forEach((s,i)=>s.classList.toggle('active',i===cur));if(cur===1)run(false)}
+ if(!cur||!atlas.naturalWidth)return;
+ let t=(now-epoch)/1000,id=ids[cur];
+ if(cur===1){let n=beats.findLastIndex(a=>a[0]<=(now-clock)/1000);if(n>=0&&n!==beat){beat=n;$('cap').textContent=beats[n][1];mode=({orb:1,arc:2,crit:5,storm:4,conduit:8})[beats[n][2]];epoch=now}id=mode}
+ if(still)t=1.2;
+ let x=C[cur].querySelector('canvas').getContext('2d'),{sin,cos,PI}=Math;
+ x.globalCompositeOperation='source-over';x.drawImage(atlas,512*(id%3)+4,341*Math.floor(id/3)+5,504,330,0,0,768,496);
+ if(still)return;
+ x.globalCompositeOperation='lighter';
+ function glow(a,b,d,col='55,136,255',k=.8){let g=x.createRadialGradient(a,b,0,a,b,d);g.addColorStop(0,'rgba('+col+','+k+')');g.addColorStop(1,'rgba('+col+',0)');x.fillStyle=g;x.fillRect(a-d,b-d,d*2,d*2)}
+ function arc(a,b,c,d,k=1){x.beginPath();x.moveTo(a,b);for(let n=1;n<=40;n++){let f=n/40,j=sin(f*PI)*sin(n*8.13+Math.floor(t*9))*14;x.lineTo(a+(c-a)*f+j,b+(d-b)*f+j*sin(n*16))}for(let [w,color] of [[15,'#031e55'],[5,'#155ab0'],[1.8,'#ccffff']]){x.strokeStyle=color;x.lineWidth=w*k;x.stroke()}}
+ for(let i=1;i<76;i++)glow((i*97+35*t)%780,510-(i*63+t*(22+i))%530,1+i%5,'255,157,63',.7);
+ let q=t%3,w=t*3,p=sin(t*3)*.5+.5;
+ if(id===0)for(let i=0;i<6;i++){let f=(t*1.1+i*.17)%1,a=410+400*f,b=225+f*(i-2.5)*103;arc(a-58,b,a,b,.6);glow(a,b,22)}
+ if(id===1){for(let i=0;i<4;i++){let z=w+i*PI/2;arc(384,209,384+165*cos(z),209+165*sin(z),.65)}glow(384,209,100+p*65)}
+ if(id===2){let targets=[[0,72],[110,217],[409,214],[660,235]];for(let i=0;i<3;i++){let f=q-i*.45;if(f>=0&&f<1.1){arc(...targets[i],...targets[i+1]);glow(...targets[i+1],101*(1-f/1.2))}}}
+ if(id===3){for(let i=0;i<60;i++)glow((i*321+t*350)%800,80+i*6+28*sin(w+i),4);if(q<.4)arc(736,0,598,265)}
+ if(id===4)for(let i=0;i<115;i++){let f=i/115,z=6*w+f*36;glow(420-f*200+cos(z)*(200-145*f),70+f*288+sin(z)*36,5+i%6)}
+ if(id===5){glow(390,236,40+100*p);if(q<.38)arc(385,0,390,236,1.8)}
+ if(id===6)for(let i=0;i<80;i++){let f=(i*.123+t)%1;glow(380+45*f+sin(i)*16,66+f*175,5);glow(395+130*cos(i+w),247+24*sin(i+w),6)}
+ if(id===7){x.strokeStyle='#7edcff';x.lineWidth=2;x.beginPath();x.ellipse(382,230,200+p*22,212+p*24,0,0,7);x.stroke();glow(382,221,90*p+5)}
+ if(id===8){if(q<.65)for(let i=-1;i<=1;i++)arc(393+i*110,0,405,286,2);glow(405,286,250*Math.exp(-q*2)+20);for(let i=0;i<65;i++)glow(405+cos(i*71)*q*385,286+sin(i*71)*q*320+q*q*198,7,'255,175,88')}
+}
+let tick=-100;function loop(n){if(!modal.open&&n-tick>40){tick=n;draw(n)}requestAnimationFrame(loop)}requestAnimationFrame(loop);
 }</script></body></html>
