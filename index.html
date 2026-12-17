@@ -93,6 +93,20 @@ dialog footer{font-size:14px;color:#b1c9de}dialog a{color:#ffda91;white-space:no
 @media(max-height:700px){.burst{top:18vh}}
 #loading{font-size:14px;color:#ffda91;margin:10px 0}
 #moviebox iframe{min-height:200px}
+#feed #passives{padding:36px 5% 78px}
+#passives h2{font-size:clamp(28px,4.6vh,40px);margin-bottom:8px}
+#levels,#treeTools{display:flex;gap:4px;align-items:center}
+#feed #levels button,#feed #treeTools button,#feed .jumpTree{padding:0 9px;font-size:14px;min-height:38px}
+#feed #levels button{flex:1;padding:0 2px}
+#mapPane{overflow:auto;height:clamp(200px,35dvh,410px);margin:8px 0;background:radial-gradient(ellipse,#113457,#040b16);border:1px solid #335478;border-radius:8px}
+#mapPane svg{display:block}
+#mapPane circle{cursor:pointer}
+#treeTools strong{color:#ffda91;margin-right:auto;font-size:15px}
+#nodePick{color:white;background:#102441;border:1px solid #597797;padding:8px;width:100%;font-size:16px;margin:8px 0}
+#passives p{font-size:14px;margin:5px 0}
+#passives a{color:#9edbff}
+#feed .jumpTree{color:#ffda91;margin-top:8px}
+#nav{pointer-events:none}#nav button{pointer-events:auto}
 </style></head><body>
 <dialog id="player" aria-labelledby="cliptitle"><header><b id="cliptitle"></b><button id="closeclip">Close</button></header><div id="loading" role="status" hidden></div><div id="moviebox"></div><footer><span id="credit"></span><a id="direct" target="_blank" rel="noopener">YouTube (new tab) ↗</a></footer></dialog><main id="feed"  tabindex="0">
 <section><video id="film" playsinline muted poster="poster.jpg" data-src="opening.mp4"></video><div id="cover"><button id="start">Begin ↓</button><button id="sound">Sound off</button><button id="replay">Replay</button></div></section>
@@ -134,7 +148,18 @@ const gem=(n,t)=>`<h3>${n}</h3><p>${t}</p>`;
 F.insertAdjacentHTML('beforeend',S.map((s,i)=>card(col[i],`${clip[i]?"":`<svg class="art" viewBox="0 0 160 120" aria-hidden="true">${art[i]}</svg>`}<h2>${i+1}. ${s[0]}</h2><p>${s[1]}</p><p class="when">${s[2]}</p><button class="done" id="step${i+1}" aria-pressed="false">Done</button>`,clip[i])).join('')
 +card('ink g','<h2>Gems you press</h2>'+gem('Arc','Considered Casting, Lightning Mastery, Deliberation, Lightning Attunement, Unleash II')+gem('Orb of Storms',"Considered Casting, Deliberation, Unleash II, Overabundance II, Esh's Radiance")+gem('Mana Tempest','Efficiency II, Rapid Casting II')+'<p style="margin-top:18px"><b>Never on Arc:</b> Controlled Destruction (no crits) or Elemental Focus (no shocks).</p>')
 +card('ink g','<h2>Gems that run themselves</h2>'+gem('Cast on Elemental Ailment','Lightning Conduit, Elemental Focus, Considered Casting')+gem('Archmage','Lightning Mastery, Clarity I')+'<div class="row" style="margin-top:22px"><span style="width:52%;background:#29566a">Archmage 110</span><span style="width:48%;background:var(--r)">Ailment 100</span></div><p>That’s about 210 Spirit. Supports can raise it, so check the number in game.</p>')
-+card('','<h2>Ascendancy order</h2><ol><li><b>Constant Gale:</b> faster casts</li><li><b>Tempest Caller:</b> crits drop storms</li><li><b>Multiplying Squalls:</b> +2 storm limit</li><li><b>Force of Will:</b> mana takes 20% of damage before life</li></ol><p class="when" style="margin-top:20px">On the passive tree, look for Branching Bolts, Empowering Infusions, Shocking Limit and Echoing Thunder.</p>')
+ +`<section id="passives"><div>
+<div class="tag">◆ &nbsp; Sorceress · Arc / Archmage · 1.0</div>
+<h2>Passive tree</h2>
+<div id="levels" aria-label="Character level"></div>
+<div id="mapPane"><svg id="route" aria-label="Allocated passive nodes" role="img"></svg></div>
+<div id="treeTools"><strong id="points"></strong><button id="less" aria-label="Zoom out">−</button><button id="more" aria-label="Zoom in">+</button><button id="fit">Fit</button></div>
+<select id="nodePick" aria-label="Find a passive by point number"></select>
+<p id="routeNote"></p>
+<p>Gold = new · Blue = kept · Ring = notable</p>
+<p><a target="_blank" rel="noopener" href="https://maxdps.com/poe2/builds/sorceress/arc-stormweaver#sec-tree">Full MaxDPS tree ↗</a> · Follow Teravolt for Ascendancy.</p>
+<button id="resumeGuide" class="jumpTree">Back to guide</button></div></section>`
++card('','<h2>Ascendancy order</h2><ol><li><b>Constant Gale:</b> faster casts</li><li><b>Tempest Caller:</b> crits drop storms</li><li><b>Multiplying Squalls:</b> +2 storm limit</li><li><b>Force of Will:</b> mana takes 20% of damage before life</li></ol><p class="when" style="margin-top:20px">Use the passive tree on the previous card for regular points. Spend trial points in the order above.</p>')
 +card('white',"<h2>Buy gear in this order</h2><ol><li><b>Weapon:</b> spell levels, more Spell Damage, spell crit, cast speed</li><li><b>Amulet:</b> Choir of the Storm, level 55</li><li><b>Helmet:</b> Alpha's Howl, +60 Spirit</li><li><b>Body armour:</b> Silks of Veneration, or a rare with Spirit</li><li><b>The rest:</b> mana, Energy Shield, resistances</li></ol>")
 +card('red','<h2>How to fight</h2><p><b>Packs:</b> Orb, then Arc, then move.</p><p><b>Bosses:</b></p><ol><li>Mana Tempest</li><li>Orbs next to the boss</li><li>Arc, Arc, Arc</li><li>New Orbs when they vanish</li></ol><p class="when">Always dodge first and cast second.</p>')
 +card('','<h2>Fix it fast</h2><p><b>No mana?</b> Turn Archmage off. Add mana and regeneration.</p><p><b>No storms?</b> You need more crit.</p><p><b>Dying?</b> Fix resistances, then add Energy Shield.</p><p><b>Conduit never fires?</b> Normal in maps. It’s mostly for bosses and tough rares.</p>')
@@ -169,14 +194,67 @@ function scenario(boss){
  ]
 }
 const atlas=new Image();atlas.src="atlas.png";
-const ids=[0,2,0,1,2,3,4,5,6,7,8,1,6,3,5,2,7,8];
+const ids=[0,2,0,1,2,3,4,5,6,7,8,1,6,3,3,5,2,7,8];
 let mode=1,clock=0,which=-1,epoch=0;
 C.forEach((s,i)=>{
- if(!i)return;
+ if(!i||s.id==="passives")return;
  s.className=i>10?'ref '+(i===11||i===12?'g':''):'';
  let d=s.querySelector('div');d.insertAdjacentHTML('afterbegin','<canvas class="scene" width="768" height="496" aria-hidden="true"></canvas><div class="tag">◆ &nbsp; '+(i===1?'Combat simulator':i<11?'Stormweaver &nbsp; / &nbsp; '+String(i-1).padStart(2,'0')+' of 09':'Field notes &nbsp; / &nbsp; 0'+(i-10))+'</div>');
 });
 
+
+const [nodes,links,paths]=[[[0,-1491,"Sorceress start",true],[-138,-1694,"Spell Damage",false],[-310,-2333,"Spell Damage",false],[-533,-2532,"Spell Damage",false],[-490,-2690,"Spell Damage",false],[-478,-3030,"Raw Power",true],[-142,-2949,"Mana Regeneration",false],[0,-2781,"Open Mind",true],[142,-2949,"Mana Regeneration",false],[487,-3030,"Pure Energy",true],[814,-3752,"Energy Shield Delay",false],[657,-3929,"Rapid Recharge",true],[552,-4284,"Energy Shield Delay",false],[480,-3752,"Mana Blessing",true],[-142,-3113,"Cast Speed",false],[0,-3281,"Practiced Signs",true],[-478,-3316,"Elemental Damage",false],[-478,-3566,"Elemental Damage",false],[-478,-3834,"Elemental Force",true],[419,-4284,"Stun and Ailment Threshold from Energy Shield",false],[304,-3929,"Dampening Shield",true],[487,-4704,"Attribute",false],[0,-5539,"Attribute",false],[399,-5702,"Life Recoup",false],[276,-5927,"Life Recoup",false],[411,-6145,"Taut Flesh",true],[-949,-5546,"Attribute",false],[-867,-5688,"Lightning Penetration",false],[-782,-5836,"Lightning Penetration",false],[-705,-5969,"Breath of Lightning",true],[1563,-4704,"Attribute",false],[1488,-4425,"Energy Shield",false],[1247,-4360,"Energy Shield and Mana Regeneration",false],[1182,-4119,"Energy Shield and Mana Regeneration",false],[1359,-3942,"Insightfulness",true],[1604,-4953,"Mana Cost Efficiency",false],[1705,-5106,"Mana Cost Efficiency",false],[1746,-5285,"Efficient Casting",true],[-1433,-4704,"Attribute",false],[-2079,-4704,"Attribute",false],[-2736,-4704,"Attribute",false],[-3110,-5382,"Attribute",false],[-3498,-6057,"Attribute",false],[-4254,-7332,"Attribute",false],[-4644,-7996,"Attribute",false],[-4903,-8434,"Attribute",false],[-5153,-8410,"Mana Regeneration",false],[-5375,-8536,"Arcane Surge Effect",false],[-5499,-8687,"Arcane Surge Effect",false],[-5560,-8410,"Touch the Arcane",true],[-5499,-8132,"Arcane Surge on Critical Hit",false],[-5375,-8284,"Arcane Surge on Critical Hit",false],[-2332,-6232,"Energy Shield",false],[-1909,-5988,"Energy Shield",false],[-1487,-6232,"Heavy Buffer",true],[-4828,-9014,"Life Regeneration Rate",false],[-4893,-9256,"Arcane Surge Effect and Life Regeneration",false],[-4651,-9441,"Arcane Surge Effect and Life Regeneration",false],[0,-5955,"Attribute",false],[-1,-7032,"Attribute",false],[0,-7995,"Attribute",false],[0,-9183,"Attribute",false],[0,-9772,"Attribute",false],[0,-10396,"Attribute",false],[1235,-10396,"Attribute",false],[1250,-11027,"Lightning Damage",false],[1130,-11238,"Lightning Damage",false],[1367,-11645,"Lightning Damage",false],[1492,-11429,"Lightning Penetration",false],[1381,-11240,"Lightning Penetration",false],[1506,-11023,"Electric Amplification",true],[146,-3752,"Stun and Ailment Threshold from Energy Shield",false],[-4695,-6892,"Attribute",false],[-5172,-6414,"Attribute",false],[-5846,-5740,"Attribute",false],[-5958,-5968,"Life and Mana Regeneration Rate",false],[-6074,-6169,"Life and Mana Regeneration Rate",false],[-5648,-5660,"Spell Area of Effect",false],[-5192,-5782,"Spell Area of Effect",false],[-5070,-5326,"Spell Area of Effect",false],[-5526,-5204,"Reverberation",true],[1250,-11849,"Lightning Damage",false],[1414,-12145,"Lightning Damage",false],[1250,-12354,"Pure Power",true],[1578,-11817,"Jewel Socket",false],[-5746,-7381,"Elemental Damage",false],[-5913,-7336,"Elemental Damage",false],[-6157,-7248,"All Natural",true],[-4199,-7993,"Energy Shield Delay",false],[-4281,-8135,"Energy Shield Delay",false],[-4117,-8299,"Dependable Ward",true],[2110,-4704,"Attribute",false],[2712,-4697,"Attribute",false],[3255,-5629,"Attribute",false],[3542,-6134,"Attribute",false],[4273,-7412,"Attribute",false],[4320,-7180,"Life Recoup",false],[4320,-6896,"Life Recoup",false],[4566,-7038,"Pliable Flesh",true],[979,-10582,"Elemental Damage and Mana Regeneration",false],[743,-10484,"Elemental Damage and Mana Regeneration",false],[507,-10582,"Elemental Damage and Mana Regeneration",false],[409,-10818,"Elemental Damage and Mana Regeneration",false],[-6473,-5120,"Attribute",false],[-6762,-5363,"Mana Regeneration",false],[-7064,-5323,"Mana Regeneration",false],[-7155,-5414,"Mana Regeneration",false],[-7180,-5604,"Mind Eraser",true],[-6722,-5664,"Mana Regeneration and Arcane Surge Effect",false],[-6814,-5756,"Mana Regeneration and Arcane Surge Effect",false],[4688,-7432,"Lightning Penetration",false],[5001,-7345,"Lightning Penetration",false],[5241,-7446,"Lightning Penetration",false],[5240,-7660,"Overload",true],[5507,-7350,"Lightning Penetration",false]],[[106,107],[106,105],[105,104],[103,104],[104,108],[109,108],[103,74],[76,75],[74,75],[85,86],[86,87],[43,85],[77,74],[74,73],[79,78],[77,78],[79,80],[72,73],[48,47],[47,46],[48,49],[49,50],[51,46],[51,50],[46,45],[55,45],[44,45],[43,72],[56,55],[56,57],[43,44],[44,88],[89,90],[89,88],[43,42],[52,42],[41,42],[41,40],[40,39],[38,39],[54,53],[52,53],[38,26],[26,27],[26,22],[28,27],[28,29],[16,17],[17,18],[16,5],[14,5],[6,5],[4,5],[3,4],[3,2],[2,1],[60,59],[59,58],[62,63],[63,64],[62,61],[60,61],[22,58],[21,22],[22,23],[14,15],[6,7],[8,9],[8,7],[1,0],[24,25],[24,23],[21,19],[19,13],[19,20],[71,9],[71,20],[11,12],[11,10],[9,10],[12,13],[30,21],[12,21],[99,100],[101,100],[99,64],[101,102],[65,66],[66,67],[65,64],[82,83],[82,84],[82,81],[67,81],[68,67],[68,69],[69,70],[30,31],[32,31],[34,33],[32,33],[30,91],[30,35],[37,36],[36,35],[91,92],[93,92],[94,93],[95,110],[95,94],[95,96],[97,98],[97,96],[110,111],[111,112],[113,112],[112,114]],[[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18],[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37],[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56],[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,20,72,73,74,75,76,77,78,79,80,81,82,83,84],[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,20,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114]]];
+const pane=$('mapPane'),route=$('route'),pick=$('nodePick'),levels=[15,30,45,60,90];
+let zoom=1,stage=0,back=12;
+function renderTree(reset=false){
+ const path=paths[stage],prev=paths[stage-1]||[],active=+pick.value;
+ const xx=path.map(i=>nodes[i][0]),yy=path.map(i=>nodes[i][1]);
+ let x=Math.min(...xx)-240,y=Math.min(...yy)-240,w=Math.max(...xx)-x+240,h=Math.max(...yy)-y+240;
+ const r=Math.max(w/pane.clientWidth,h/pane.clientHeight)*5;
+ route.setAttribute('viewBox',[x,y,w,h].join(' '));
+ route.style.width=route.style.height=zoom*100+'%';
+ let html='';
+ for(const [a,b] of links)if(path.includes(a)&&path.includes(b)){
+ const [u,v]=nodes[a],[l,m]=nodes[b];
+ html+='<line x1="'+u+'" y1="'+v+'" x2="'+l+'" y2="'+m+'" stroke="'+(prev.includes(a)&&prev.includes(b)?'#519ede':'#edb75d')+'" stroke-width="'+r*.42+'"/>';
+ }
+ for(const i of path){
+ const [u,v,label,big]=nodes[i],color=!i?'#fff':prev.includes(i)?'#77c8ff':'#ffce70';
+ const radius=Math.min(big?128:74,r*(big?1.12:.64));
+ html+='<circle data-id="'+i+'" cx="'+u+'" cy="'+v+'" r="'+radius+'" fill="'+(big?'#08152b':color)+'" stroke="'+color+'" stroke-width="'+radius*.39+'"><title>'+label+'</title></circle>';
+ }
+ const [a,b]=nodes[active];
+ html+='<circle pointer-events="none" cx="'+a+'" cy="'+b+'" r="'+r*1.95+'" fill="none" stroke="white" stroke-width="'+r*.32+'"/>';
+ route.innerHTML=html;
+ if(reset){const k=Math.min(pane.clientWidth/w,pane.clientHeight/h)*zoom;
+ pane.scrollLeft=(zoom-1)*pane.clientWidth/2+(a-x-w/2)*k;
+ pane.scrollTop=(zoom-1)*pane.clientHeight/2+(b-y-h/2)*k}
+}
+function selectStage(i){
+ stage=i;zoom=1;const path=paths[i],prev=paths[i-1]||[];
+ [...$('levels').children].forEach((el,k)=>el.setAttribute('aria-pressed',i===k));
+ $('points').textContent=(path.length-1)+' points · '+(i<3?'Act '+(i+1):i===3?'Acts 4–6':'Endgame');
+ pick.replaceChildren(...path.map((id,j)=>new Option((j?j+'. ':'')+nodes[id][2]+(j&&!prev.includes(id)?'  +':''),id)));
+ pick.value=path.find(id=>id&&!prev.includes(id)&&nodes[id][3])||0;
+ $('routeNote').textContent=i===3?'Refund one Stun and Ailment Threshold from Energy Shield point when switching from level 45.':'Start at the white node. Tap a node or select a point above to find it.';
+ renderTree(true)
+}
+levels.forEach((v,i)=>{let b=document.createElement('button');b.textContent='Lv '+v;b.onclick=()=>selectStage(i);$('levels').append(b)});
+pick.onchange=()=>renderTree(true);
+route.onclick=e=>{if(e.target.dataset.id){pick.value=e.target.dataset.id;renderTree()}};
+for(let [id,m] of [['more',1.6],['less',.625],['fit',0]])$(id).onclick=()=>{zoom=Math.min(6,Math.max(1,zoom*m));renderTree(true)};
+selectStage(0);
+addEventListener('resize',()=>renderTree(true));
+for(const [id,i] of [['start',0],['step1',0],['step3',1],['step4',2],['step7',3],['step9',4]]){
+ const b=document.createElement('button');b.className='jumpTree';b.textContent='Passive tree ↗';
+ if(i===0&&id==='start')$('combat').querySelector('div').append(b);else $(id).parentElement.append(b);
+ b.onclick=()=>{back=cur;selectStage(i);go(C.indexOf($('passives')))}
+}
+$('resumeGuide').onclick=()=>go(back);
+
+if(location.hash==='#tree'){
+ back=1;selectStage(0);F.scrollTop=$('passives').offsetTop;see()
+}
 const clips=[
 [1,'VQZ-LN-uRB0',12,21,'Spark • Boss fight','Warlug'],
 [3,'ozg8VvY2jqc',27,36,'Arc • Stormweaver combat','ExiledRatLord'],
@@ -284,7 +362,7 @@ $('advance').onclick=()=>focusStep((beat+1)%beats.length,false);
 run(false);
 function draw(now){
  if(which!==cur){which=cur;epoch=now;C.forEach((s,i)=>s.classList.toggle('active',i===cur));if(cur===1)focusStep(beat,playing)}
- if(!cur||!atlas.naturalWidth)return;
+ if(!cur||C[cur].id==='passives'||!atlas.naturalWidth)return;
  let t=(now-epoch)/1000,id=ids[cur];
  if(cur===1){if(playing&&now-clock>=5000){focusStep(beat+1,true);t=0}id=mode}
  if(still)t=1.2;
