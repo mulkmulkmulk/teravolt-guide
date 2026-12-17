@@ -68,10 +68,10 @@ dialog{background:#091222;color:#eff5ff;border:1px solid #576b86;border-radius:1
 dialog::backdrop{background:#010511ed}
 dialog header,dialog footer{display:flex;align-items:center;justify-content:space-between;gap:12px}
 dialog button{background:#193154;border-radius:6px;padding:0 14px}
-dialog iframe{display:block;width:100%;aspect-ratio:16/9;min-height:200px;border:none;background:#000;margin:12px 0}
+dialog iframe{display:block;width:100%;aspect-ratio:16/9;max-height:calc(100dvh - 155px);min-height:180px;border:none;background:#000;margin:12px 0}
 dialog footer{font-size:14px;color:#b1c9de}dialog a{color:#ffda91;white-space:nowrap}
 </style></head><body>
-<dialog id="player" aria-labelledby="cliptitle"><header><b id="cliptitle"></b><button id="closeclip">Close</button></header><div id="moviebox"></div><footer><span id="credit"></span><a id="direct" target="_blank" rel="noopener">YouTube ↗</a></footer></dialog><main id="feed"  tabindex="0">
+<dialog id="player" aria-labelledby="cliptitle"><header><b id="cliptitle"></b><button id="closeclip">Close</button></header><div id="moviebox"></div><footer><span id="credit"></span><a id="direct" target="_blank" rel="noopener">YouTube (new tab) ↗</a></footer></dialog><main id="feed"  tabindex="0">
 <section><video id="film" playsinline muted poster="poster.jpg" data-src="opening.mp4"></video><div id="cover"><button id="start">Begin ↓</button><button id="sound">Sound off</button><button id="replay">Replay</button></div></section>
 <section><div><h2>One cast, four effects</h2><p>Choose an encounter to replay a possible sequence with the full build.</p><button id="pack">Packs</button> <button id="boss">Bosses</button><p id="cap" aria-live="polite"></p></div></section>
 </main>
@@ -143,7 +143,7 @@ const clips=[
 const modal=$('player');
 for(const [step,id,start,title,creator] of clips){
  const button=document.createElement('button');
- button.className='watch';button.textContent='▶ Gameplay';button.setAttribute('aria-haspopup','dialog');
+ button.setAttribute('aria-label','Watch gameplay for '+title);button.className='watch';button.textContent='▶ Gameplay';button.setAttribute('aria-haspopup','dialog');
  $('step'+step).after(button);
  button.onclick=()=>{
   $('cliptitle').textContent=title;
@@ -152,11 +152,11 @@ for(const [step,id,start,title,creator] of clips){
   const frame=document.createElement('iframe');
   frame.title=title;frame.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';frame.allowFullscreen=true;
   frame.referrerPolicy='strict-origin-when-cross-origin';
-  frame.src='https://www.youtube-nocookie.com/embed/'+id+'?start='+start+'&autoplay=1&rel=0&playsinline=1';
+  frame.src='https://www.youtube-nocookie.com/embed/'+id+'?start='+start+'&autoplay=1&mute=1&rel=0&playsinline=1';
   $('moviebox').replaceChildren(frame);modal.showModal()
  }
 }
-$('closeclip').onclick=()=>modal.close();
+$('closeclip').onclick=()=>{ moviebox.replaceChildren();modal.close() };
 modal.onclose=()=>$('moviebox').replaceChildren();
 $('start').onclick=()=>go(1);
 $('sound').onclick=()=>{let v=$('film');v.muted=!v.muted;if(!v.muted)v.currentTime=0;v.play();$('sound').textContent=v.muted?'Sound off':'Sound on'};
