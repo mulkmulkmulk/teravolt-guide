@@ -85,8 +85,16 @@ dialog header,dialog footer{display:flex;align-items:center;justify-content:spac
 dialog button{background:#193154;border-radius:6px;padding:0 14px}
 dialog iframe{display:block;width:100%;aspect-ratio:16/9;max-height:calc(100dvh - 155px);min-height:180px;border:none;background:#000;margin:12px 0}
 dialog footer{font-size:14px;color:#b1c9de}dialog a{color:#ffda91;white-space:nowrap}
+
+.burst{position:absolute;top:clamp(64px,18vh,172px);right:-3%;transform:rotate(-6deg) skewX(-8deg);font:italic 900 clamp(19px,5vw,32px)/1 Impact,'Arial Black',system-ui;color:#101424;background:linear-gradient(110deg,#ffac29,#ffe788 68%,#fff5bf);padding:.32em .8em .35em;letter-spacing:-.03em;box-shadow:-5px 5px #0e1832, -8px 8px #61deff;pointer-events:none}
+.burst:before{content:'✦';position:absolute;right:-.45em;top:-.55em;color:white;text-shadow:0 0 9px #35ceff;font-size:1.35em}
+.active .burst{animation:impact .42s .13s both}
+@keyframes impact{from{opacity:0;transform:translateY(12px) rotate(3deg) scale(1.35)}}
+@media(max-height:700px){.burst{top:18vh}}
+#loading{font-size:14px;color:#ffda91;margin:10px 0}
+#moviebox iframe{min-height:200px}
 </style></head><body>
-<dialog id="player" aria-labelledby="cliptitle"><header><b id="cliptitle"></b><button id="closeclip">Close</button></header><div id="moviebox"></div><footer><span id="credit"></span><a id="direct" target="_blank" rel="noopener">YouTube (new tab) ↗</a></footer></dialog><main id="feed"  tabindex="0">
+<dialog id="player" aria-labelledby="cliptitle"><header><b id="cliptitle"></b><button id="closeclip">Close</button></header><div id="loading" role="status" hidden></div><div id="moviebox"></div><footer><span id="credit"></span><a id="direct" target="_blank" rel="noopener">YouTube (new tab) ↗</a></footer></dialog><main id="feed"  tabindex="0">
 <section><video id="film" playsinline muted poster="poster.jpg" data-src="opening.mp4"></video><div id="cover"><button id="start">Begin ↓</button><button id="sound">Sound off</button><button id="replay">Replay</button></div></section>
 <section id="combat"><div><h2>Combat rotation</h2>
 <div class="choices"><button id="pack">Packs</button><button id="boss">Bosses</button><button id="auto">Pause</button></div>
@@ -175,7 +183,58 @@ const clips=[
 [9,'ozg8VvY2jqc',10,18,'Lightning Conduit • Bosses','ExiledRatLord']
 ];
 const modal=$('player');
-for(const [step,id,start,end,title,creator] of clips){
+for(const [step,text] of [[3,'+ CHAIN REACTION'],[5,'+ CRIT STORM'],[7,'+ MASSIVE DAMAGE'],[9,'+ THUNDERSTRIKE']]){
+ const badge=document.createElement('span');badge.className='burst';badge.textContent=text;
+ $('step'+step).parentElement.append(badge)
+}
+let yt,ready=false,wanted,prepared,script,timeout;
+const box=$('moviebox'),statusLine=$('loading');
+const report=msg=>{statusLine.hidden=!msg;statusLine.textContent=msg};
+const options=c=>({videoId:c[1],startSeconds:c[2],endSeconds:c[3]});
+function cue(c){
+ if(!ready||modal.open||prepared===c)return;
+ prepared=c;yt.cueVideoById(options(c))
+}
+function startClip(){
+ if(!modal.open||!ready)return;
+ yt.mute();
+ if(prepared===wanted&&yt.getPlayerState()===5)yt.playVideo();
+ else yt.loadVideoById(options(wanted));
+ prepared=null
+}
+function fallback(){
+ if(!modal.open||ready)return;
+ const [,id,start,end,title]=wanted,frame=document.createElement('iframe');
+ frame.title=title;frame.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';frame.allowFullscreen=true;
+ frame.src='https://www.youtube-nocookie.com/embed/'+id+'?start='+start+'&end='+end+'&autoplay=1&mute=1&playsinline=1';
+ frame.onload=()=>report('');box.replaceChildren(frame)
+}
+window.onYouTubeIframeAPIReady=()=>{
+ if(!wanted||box.querySelector('iframe'))return;
+ const slot=document.createElement('div');box.replaceChildren(slot);
+ yt=new YT.Player(slot,{host:'https://www.youtube-nocookie.com',width:640,height:360,videoId:wanted[1],
+ playerVars:{origin:location.origin,playsinline:1,rel:0,autoplay:0,start:wanted[2],end:wanted[3]},
+ events:{onReady:e=>{if(!box.contains(e.target.getIframe()))return;ready=true;modal.open?startClip():cue(wanted)},
+ onStateChange:e=>{if(e.data===1&&modal.open)report('');if(e.data===1&&!modal.open)e.target.pauseVideo()},
+ onError:()=>{if(modal.open)report('Playback unavailable. Open the YouTube link below.')},
+ onAutoplayBlocked:()=>report('Tap play to start the clip.')}});
+ yt.getIframe().style.height='auto'
+};
+function warm(c){
+ wanted=c;
+ if(ready){cue(c);return}
+ if(window.YT?.Player){window.onYouTubeIframeAPIReady();return}
+ if(script)return;
+ script=document.createElement('script');script.src='https://www.youtube.com/iframe_api';script.onerror=()=>{script=null;fallback()};document.head.append(script)
+}
+function nearby(){
+ if(modal.open||navigator.connection?.saveData)return;
+ const c=clips.find(c=>cur===c[0]+1)||clips.find(c=>cur===c[0]);
+ if(c&&wanted!==c)warm(c)
+}
+F.addEventListener('scroll',nearby,{passive:true});nearby();
+for(const c of clips){
+ const [step,id,start,end,title,creator]=c;
  const button=document.createElement('button');
  button.setAttribute('aria-label','Watch gameplay for '+title);button.className='watch';button.textContent='▶ Gameplay · '+(end-start)+'s';button.setAttribute('aria-haspopup','dialog');
  $('step'+step).after(button);
@@ -183,15 +242,16 @@ for(const [step,id,start,end,title,creator] of clips){
   $('cliptitle').textContent=title;
   $('credit').textContent=creator+' · Earlier patch · Example build';
   $('direct').href='https://www.youtube.com/watch?v='+id+'&t='+start+'s';
-  const frame=document.createElement('iframe');
-  frame.title=title;frame.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';frame.allowFullscreen=true;
-  frame.referrerPolicy='strict-origin-when-cross-origin';
-  frame.src='https://www.youtube-nocookie.com/embed/'+id+'?start='+start+'&end='+end+'&autoplay=1&mute=1&rel=0&playsinline=1';
-  $('moviebox').replaceChildren(frame);modal.showModal()
+  report('Loading fight…');warm(c);modal.showModal();
+  if(ready)startClip();else timeout=setTimeout(fallback,4500)
  }
 }
-$('closeclip').onclick=()=>{ $('moviebox').replaceChildren();modal.close() };
-modal.onclose=()=>$('moviebox').replaceChildren();
+$('closeclip').onclick=()=>modal.close();
+modal.onclose=()=>{
+ clearTimeout(timeout);report('');
+ if(ready){yt.pauseVideo();prepared=null;cue(wanted)}
+ else box.replaceChildren()
+};
 $('start').onclick=()=>go(1);
 $('sound').onclick=()=>{let v=$('film');v.muted=!v.muted;if(!v.muted)v.currentTime=0;v.play();$('sound').textContent=v.muted?'Sound off':'Sound on'};
 $('replay').onclick=()=>{$('film').currentTime=0;$('film').play()};
