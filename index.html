@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Teravolt lightning mage guide</title>
-<meta name="claude:search" content="A swipeable Path of Exile 2 1.0 build guide for an Arc and Archmage Stormweaver Sorceress, one short step per full-screen card like a vertical video feed. Players swipe or tap Done through nine steps from level 1 to endgame, then cards for gem links, Spirit, Ascendancy, gear, rotation and fixes. Lightning video clips play behind key cards, and a trailer has sound. Also: PoE2 lightning mage checklist.">
+<meta name="claude:search" content="A swipeable Path of Exile 2 1.0 build guide for an Arc and Archmage Stormweaver Sorceress, one short step per full-screen card like a vertical video feed. Players swipe or tap Done through nine steps from level 1 to endgame, then cards for gem links, Spirit, Ascendancy, gear, rotation and fixes. A lightning battle video plays behind a giant animated title, and more clips play behind key cards. Also: PoE2 lightning mage checklist.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@500;700&display=swap">
 <style>
@@ -27,10 +27,21 @@ button{font:700 18px Barlow,sans-serif;min-height:48px;padding:0 24px;border:0;b
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .v{position:relative;background:#0b1a22;color:#fff;overflow:hidden;place-items:end center}.v>video{position:absolute;left:50%;top:30%;width:max(100%,56.25vh);aspect-ratio:9/16;transform:translate(-50%,calc(var(--f)*-1%))}
 .v::after{content:"";position:absolute;inset:26% 0 0;background:linear-gradient(#0b1a2200,#0b1a22d0 32%,#0b1a22 40%)}.v>div{position:relative;z-index:1}.v button{background:var(--y);color:var(--ink)}
-#nav,#prog{z-index:5}#film{border:0;padding:0;margin:auto;background:#000;max-width:100vw;max-height:100%;height:100%;aspect-ratio:9/16}#film::backdrop{background:#000d}#film video{width:100%;height:100%;display:block}#film button{position:absolute;top:10px;right:10px;background:#fff;color:var(--ink)}
+#nav,#prog{z-index:5}
+.god{align-self:end}.god h1{--z:min(34.5vw,21vh,200px);position:relative;z-index:1;font-size:var(--z);line-height:.98;margin:0 0 16px;text-transform:uppercase;filter:drop-shadow(0 5px 0 #07131a) drop-shadow(0 0 22px #ffc800a0)}
+.god h1>*{display:block;font-weight:400;width:max-content;color:var(--y);background:linear-gradient(100deg,#ffe11a 35%,#fff 48%,#fff 52%,#ffe11a 65%) 120% 0/260% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:slam .42s cubic-bezier(.2,1.3,.4,1) both,shine 3.6s 1.6s linear infinite}
+.god small{font-size:calc(var(--z)*.40);line-height:1.15;-webkit-text-fill-color:#fff!important}.god b{animation-delay:.28s,1.6s}.god b+b{animation-delay:.56s,1.9s}
+.god svg{position:absolute;right:-6%;top:0;height:62%;fill:#fff;filter:drop-shadow(0 0 16px #ffe11a);opacity:.9;animation:strike 4.2s .8s both infinite}
+.god p{margin:0 0 8px}.god .up{font:26px/1.2 Anton,Impact,sans-serif;color:var(--y);animation:up 1.3s ease-in-out infinite alternate}.god .small{margin:0;opacity:.85}
+@keyframes slam{from{transform:scale(2.6) rotate(-5deg);opacity:0}to{transform:none;opacity:1}}
+@keyframes shine{0%{background-position:120% 0}55%,100%{background-position:-60% 0}}
+@keyframes strike{0%{opacity:0;transform:translateY(-40%) scaleY(.4)}3%{opacity:1;transform:none}16%{opacity:.75}30%,100%{opacity:0;transform:none}}
+@keyframes up{to{transform:translateY(-8px)}}
 </style></head><body>
 <main id="feed" tabindex="0">
-<section class="v"><video muted loop playsinline preload="none" poster="video/hero.jpg" style="--f:40" data-src="video/hero.mp4" aria-hidden="true"></video><div><h1>Become the storm god</h1><p>Lightning mage for Path of Exile 2, patch 1.0.0c. Nine steps. Swipe up.</p><button id="watch">Watch the trailer</button><p class="small" style="margin:12px 0 0">Flashing lights. Turn your sound on.</p></div></section>
+<section class="v"><video muted loop playsinline preload="none" poster="video/hero.jpg" style="--f:40" data-src="video/battle.mp4" aria-hidden="true"></video><div class="god"><h1 aria-label="Become the storm god"><small>Become the</small><b>Storm</b><b>God</b></h1>
+<svg viewBox="0 0 400 300" aria-hidden="true"><path d="M250 0L150 118L206 112L120 300L300 92L238 100L318 0Z"/></svg>
+<p><strong>Path of Exile 2 lightning mage.</strong> Nine steps. Zero mercy.</p><p class="up">↑ Swipe up</p><p class="small">Flashing lights</p></div></section>
 <section class="ink"><div>
 <svg class="art" style="height:clamp(170px,38vh,320px)" viewBox="60 130 520 380" role="img" aria-label="A mage casting lightning at a giant boss">
 <path d="M60 130H580V150Q520 205 450 170Q380 225 310 170Q240 215 170 172Q110 200 60 160Z" fill="#3d6b7e"/>
@@ -45,7 +56,6 @@ button{font:700 18px Barlow,sans-serif;min-height:48px;padding:0 24px;border:0;b
 <p id="cap" aria-live="polite" style="min-height:2.8em">You only cast Arc. Tap to see what happens next.</p>
 <button id="cast">Cast Arc</button></div></section>
 </main>
-<dialog id="film" aria-label="Trailer"><video controls playsinline preload="none" poster="video/conduit.jpg" src="video/trailer.mp4"></video><button id="shut">Close</button></dialog>
 <div id="prog" aria-hidden="true"></div>
 <nav id="nav" aria-label="Cards"><button id="prev" aria-label="Previous card">↑</button><button id="next" aria-label="Next card">↓</button></nav>
 <script>{
@@ -89,12 +99,11 @@ const still=matchMedia('(prefers-reduced-motion:reduce)').matches,C=[...F.childr
 $('prog').innerHTML=C.map(()=>'<i></i>').join('');
 let cur=0;
 const mark=()=>{const m=F.scrollTop+F.clientHeight/2;cur=C.findLastIndex(c=>c.offsetTop<=m);if(cur<0)cur=0;[...$('prog').children].forEach((e,i)=>e.classList.toggle('on',i<=cur));$('prev').disabled=cur===0;$('next').disabled=cur===C.length-1;$('prev').style.visibility=cur?'':'hidden';$('next').style.visibility=cur<C.length-1?'':'hidden'};
-const play=()=>C.forEach((c,i)=>{const v=c.querySelector('video');if(!v)return;if(Math.abs(i-cur)<2&&!v.src&&!still){v.src=v.dataset.src;v.preload='auto'}if(i===cur&&!still&&!$('film').open)v.play().catch(()=>{});else v.pause()});
+const play=()=>C.forEach((c,i)=>{const v=c.querySelector('video');if(!v)return;if(Math.abs(i-cur)<2&&!v.src&&!still){v.src=v.dataset.src;v.preload='auto'}if(i===cur&&!still)v.play().catch(()=>{});else v.pause()});
 let last=-1;const see=()=>{mark();if(cur!==last){last=cur;play()}};
-const tv=$('film').querySelector('video');$('watch').onclick=()=>{$('film').showModal();play();tv.currentTime=0;tv.play().catch(()=>{})};$('shut').onclick=()=>$('film').close();$('film').addEventListener('close',()=>{tv.pause();play()});
 F.addEventListener('scroll',see,{passive:true});see();
 $('next').onclick=()=>go(cur+1);$('prev').onclick=()=>go(cur-1);$('top').onclick=()=>go(0);
-addEventListener('keydown',e=>{if($('film').open)return;const d={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();go(cur+d)}});
+addEventListener('keydown',e=>{const d={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();go(cur+d)}});
 const K='teravolt-swipe';let D=[];try{D=JSON.parse(localStorage.getItem(K))||[]}catch{}
 const B=[...document.querySelectorAll('.done')],paint=()=>B.forEach(b=>{const o=D.includes(b.id);b.textContent=o?'✓ Done (tap to undo)':'Done';b.setAttribute('aria-pressed',o)});
 B.forEach((b,i)=>b.onclick=()=>{const o=D.includes(b.id);D=o?D.filter(x=>x!==b.id):[...D,b.id];try{localStorage.setItem(K,JSON.stringify(D))}catch{}paint();if(!o)setTimeout(()=>go(i+3),250)});paint();
