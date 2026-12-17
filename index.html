@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Teravolt lightning mage guide</title>
+<meta name="claude:search" content="A swipeable Path of Exile 2 1.0 build guide for an Arc and Archmage Stormweaver Sorceress, one short step per full-screen card like a vertical video feed. Players swipe or tap Done through nine steps from level 1 to endgame, then cards for gem links, Spirit, Ascendancy, gear, rotation and fixes. Lightning video clips play behind key cards, and a trailer has sound. Also: PoE2 lightning mage checklist.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@500;700&display=swap">
+<style>
+:root{color-scheme:light;--y:#ffe11a;--ink:#10242e;--r:#d5123a}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}body{margin:0;background:var(--ink);color:var(--ink);font:500 19px/1.4 Barlow,system-ui,sans-serif;overflow:hidden}
+#feed{height:100%;overflow-y:auto;scroll-snap-type:y mandatory;outline:0}
+section{min-height:100%;scroll-snap-align:start;display:grid;place-items:center;padding:44px 20px 96px;background:var(--y)}
+section>div{width:100%;max-width:560px}
+.ink{background:var(--ink);color:#fff}.red{background:var(--r);color:#fff}.white{background:#fff}
+h1,h2{font:400 clamp(38px,10vw,52px)/1.06 Anton,Impact,sans-serif;margin:0 0 14px;text-wrap:balance}
+p{margin:0 0 14px}a{color:inherit}ol,ul{margin:0;padding-left:26px}li{margin-bottom:10px}
+.art{display:block;width:100%;height:clamp(110px,27vh,230px);margin-bottom:14px}
+.when{font-weight:700;border-top:3px solid;padding-top:12px}
+button{font:700 18px Barlow,sans-serif;min-height:48px;padding:0 24px;border:0;background:var(--ink);color:#fff;cursor:pointer}
+.ink button,.red button{background:var(--y);color:var(--ink)}
+#nav{position:fixed;right:16px;bottom:16px;display:flex;gap:8px}#nav button{width:52px;height:52px;padding:0;background:#fff;color:var(--ink);border:2px solid var(--ink);font-size:24px}
+#prog{position:fixed;top:10px;left:12px;right:12px;display:flex;gap:4px}#prog i{flex:1;height:6px;background:#8b979c}#prog i.on{background:#fff;box-shadow:0 0 0 1.5px var(--ink)}
+:focus-visible{outline:3px solid #fff;box-shadow:0 0 0 6px var(--ink)}
+.small{font-size:16px}.g h3{font-size:22px;margin:14px 0 4px;color:var(--y)}.g p{font-size:17px;margin:0}
+.row{display:flex;color:#fff;font-weight:700;margin:0 0 14px}.row span{padding:12px 10px;line-height:1.15}
+.off{opacity:.06}
+@media(max-height:640px){section{padding-top:32px}.art{height:100px}body{font-size:17px}h1,h2{font-size:34px}li{margin-bottom:6px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.v{position:relative;background:#0b1a22;color:#fff;overflow:hidden;place-items:end center}.v>video{position:absolute;left:50%;top:30%;width:max(100%,56.25vh);aspect-ratio:9/16;transform:translate(-50%,calc(var(--f)*-1%))}
+.v::after{content:"";position:absolute;inset:26% 0 0;background:linear-gradient(#0b1a2200,#0b1a22d0 32%,#0b1a22 40%)}.v>div{position:relative;z-index:1}.v button{background:var(--y);color:var(--ink)}
+#nav,#prog{z-index:5}#film{border:0;padding:0;margin:auto;background:#000;max-width:100vw;max-height:100%;height:100%;aspect-ratio:9/16}#film::backdrop{background:#000d}#film video{width:100%;height:100%;display:block}#film button{position:absolute;top:10px;right:10px;background:#fff;color:var(--ink)}
+</style></head><body>
+<main id="feed" tabindex="0">
+<section class="v"><video muted loop playsinline preload="none" poster="video/hero.jpg" style="--f:40" data-src="video/hero.mp4" aria-hidden="true"></video><div><h1>Become the storm god</h1><p>Lightning mage for Path of Exile 2, patch 1.0.0c. Nine steps. Swipe up.</p><button id="watch">Watch the trailer</button><p class="small" style="margin:12px 0 0">Flashing lights. Turn your sound on.</p></div></section>
+<section class="ink"><div>
+<svg class="art" style="height:clamp(170px,38vh,320px)" viewBox="60 130 520 380" role="img" aria-label="A mage casting lightning at a giant boss">
+<path d="M60 130H580V150Q520 205 450 170Q380 225 310 170Q240 215 170 172Q110 200 60 160Z" fill="#3d6b7e"/>
+<path d="M410 500Q395 380 430 340Q420 300 400 268Q440 290 455 312Q475 300 498 312Q515 288 552 268Q534 302 524 340Q565 385 548 500Z" fill="#29566a"/><path d="M452 345l18 8-18 6zM504 345l-18 8 18 6z" fill="#ff4d6d"/>
+<g class="b" fill="none" stroke-linejoin="round"><path d="M172 352L225 330L238 362L300 326L314 366L370 338L386 382L432 366" stroke="#ffe11a" stroke-width="10"/><path d="M172 352L225 330L238 362L300 326L314 366L370 338L386 382L432 366" stroke="#fff" stroke-width="3"/></g>
+<path class="b" d="M395 175L352 262L382 258L350 350L428 238L396 242L426 175Z" fill="#ffe11a"/>
+<g class="b" fill="none" stroke="#9fe8ff" stroke-width="5"><ellipse cx="478" cy="465" rx="94" ry="22"/><path d="M400 460l10-44 10 22 12-52M550 462l-8-50 14 14-4-44"/></g>
+<g class="b"><path d="M505 160L440 285L484 278L436 420L572 248L526 254L566 160Z" fill="#fff"/><path d="M514 172L462 272L500 267L462 375L548 262L508 266L550 172Z" fill="#ffe11a"/></g>
+<path d="M176 350L150 500" stroke="#ffe11a" stroke-width="5"/><circle cx="176" cy="350" r="11" fill="#fff"/>
+<path d="M62 500Q84 420 92 388Q100 362 120 364Q136 366 140 392L170 372L176 384L142 420Q148 460 160 500Z" fill="#e3173e"/><path d="M94 366Q96 328 120 326Q144 330 140 366Q118 378 94 366Z" fill="#e3173e"/><path d="M116 340Q138 338 138 362Q124 368 114 362Z" fill="#07131a"/></svg>
+<h2>One button, four lightnings</h2>
+<p id="cap" aria-live="polite" style="min-height:2.8em">You only cast Arc. Tap to see what happens next.</p>
+<button id="cast">Cast Arc</button></div></section>
+</main>
+<dialog id="film" aria-label="Trailer"><video controls playsinline preload="none" poster="video/conduit.jpg" src="video/trailer.mp4"></video><button id="shut">Close</button></dialog>
+<div id="prog" aria-hidden="true"></div>
+<nav id="nav" aria-label="Cards"><button id="prev" aria-label="Previous card">↑</button><button id="next" aria-label="Next card">↓</button></nav>
+<script>{
+const $=i=>document.getElementById(i),F=$('feed');
+const A='fill="none" stroke="currentColor" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"';
+const bolt=(x,y,k)=>`<path transform="translate(${x} ${y}) scale(${k})" d="M30 0L0 52H22L8 100L62 38H38L56 0Z" fill="currentColor"/>`;
+const art=[
+`<path ${A} d="M20 30l30 18 8-20 34 24M20 60l40-6 10 18 40-10M20 92l26-12 14 14 46-18"/>`,
+`<circle cx="80" cy="60" r="34" fill="currentColor"/><path ${A} d="M30 30l16 12M130 30l-16 12M26 84l18-8M134 84l-18-8M80 4v12M80 104v12"/>`,
+`<path ${A} d="M14 40H104Q126 40 124 22Q116 6 102 18M14 62H134Q156 64 150 86Q138 100 126 86M14 84H84Q102 86 98 102Q90 114 78 104"/>`,
+`<path ${A} d="M8 70L40 36L54 76L88 30L100 80L132 40L152 64"/><circle cx="54" cy="76" r="10" fill="currentColor"/><circle cx="100" cy="80" r="10" fill="currentColor"/>`,
+`<path d="M30 54Q14 52 16 36Q22 20 40 26Q54 2 78 14Q96 4 108 24Q134 18 138 40Q136 54 122 54Z" fill="currentColor"/>${bolt(34,60,.55)}${bolt(64,60,.55)}${bolt(96,60,.55)}`,
+`<path d="M80 6Q118 56 112 80Q104 112 80 112Q56 112 48 80Q42 56 80 6Z" fill="currentColor"/>`,
+`<path d="M80 6L128 22V58Q124 96 80 116Q36 96 32 58V22Z" fill="currentColor"/>`,
+`<path ${A} d="M40 6Q44 54 80 60Q116 54 120 6"/><path d="M80 52L104 82L80 116L56 82Z" fill="currentColor"/>`,
+bolt(44,0,1.2)];
+const S=[
+['Start with Spark','Pick Sorceress. Spam Spark. Throw Frost Bomb at bosses.','Next: level 14'],
+['Grab Orb of Storms','Cut it from a tier 5 uncut skill gem. It zaps by itself and powers up your lightning.','Next: you have a second tier 5 gem'],
+['Swap Spark for Arc','That second gem becomes Arc. Drop an Orb, then Arc the pack.','Next: Act 2 trial'],
+['Become a Stormweaver','Finish the trial. Take Constant Gale. You now cast faster, all the time.','Next: more Ascendancy points'],
+['Crits make storms','Take Tempest Caller. Now look for spell crit chance on your gear.','Next: level 55'],
+['Wear Choir of the Storm','Crits ignore lightning resistance and call free bolts. Wear it when you crit often.','Next: level 58'],
+['Turn on Archmage','More mana means more lightning damage. Every spell also costs more, so test it on a boss.','Next: your mana holds up'],
+['Get ready for maps','Get fire, cold and lightning resistance to 75%. Then stack mana and Energy Shield.','Next: you stop dying'],
+['Free the giant bolt','Put Lightning Conduit inside Cast on Elemental Ailment. Your shocks cast it for you.','Needs about 210 Spirit. Done!']];
+art.splice(5,3,art[7],art[5],art[6]);
+const col=['','white','red','','ink','white','','red','ink'];
+const vid=n=>`<video muted loop playsinline preload="none" poster="video/${n}.jpg" style="--f:${{arc:80,storms:66,crit:76,conduit:46,end:36}[n]}" data-src="video/${n}.mp4" aria-hidden="true"></video>`,clip={2:'arc',4:'storms',5:'crit',8:'conduit'};
+const card=(c,h,n)=>n?`<section class="v">${vid(n)}<div>${h}</div></section>`:`<section class="${c}"><div>${h}</div></section>`;
+const gem=(n,t)=>`<h3>${n}</h3><p>${t}</p>`;
+F.insertAdjacentHTML('beforeend',S.map((s,i)=>card(col[i],`${clip[i]?"":`<svg class="art" viewBox="0 0 160 120" aria-hidden="true">${art[i]}</svg>`}<h2>${i+1}. ${s[0]}</h2><p>${s[1]}</p><p class="when">${s[2]}</p><button class="done" id="step${i+1}" aria-pressed="false">Done</button>`,clip[i])).join('')
++card('ink g','<h2>Gems you press</h2>'+gem('Arc','Considered Casting, Lightning Mastery, Deliberation, Lightning Attunement, Unleash II')+gem('Orb of Storms',"Considered Casting, Deliberation, Unleash II, Overabundance II, Esh's Radiance")+gem('Mana Tempest','Efficiency II, Rapid Casting II')+'<p style="margin-top:18px"><b>Never on Arc:</b> Controlled Destruction (no crits) or Elemental Focus (no shocks).</p>')
++card('ink g','<h2>Gems that run themselves</h2>'+gem('Cast on Elemental Ailment','Lightning Conduit, Elemental Focus, Considered Casting')+gem('Archmage','Lightning Mastery, Clarity I')+'<div class="row" style="margin-top:22px"><span style="width:52%;background:#29566a">Archmage 110</span><span style="width:48%;background:var(--r)">Ailment 100</span></div><p>That’s about 210 Spirit. Supports can raise it, so check the number in game.</p>')
++card('','<h2>Ascendancy order</h2><ol><li><b>Constant Gale:</b> faster casts</li><li><b>Tempest Caller:</b> crits drop storms</li><li><b>Multiplying Squalls:</b> +2 storm limit</li><li><b>Force of Will:</b> mana takes 20% of damage before life</li></ol><p class="when" style="margin-top:20px">On the passive tree, look for Branching Bolts, Empowering Infusions, Shocking Limit and Echoing Thunder.</p>')
++card('white',"<h2>Buy gear in this order</h2><ol><li><b>Weapon:</b> spell levels, more Spell Damage, spell crit, cast speed</li><li><b>Amulet:</b> Choir of the Storm, level 55</li><li><b>Helmet:</b> Alpha's Howl, +60 Spirit</li><li><b>Body armour:</b> Silks of Veneration, or a rare with Spirit</li><li><b>The rest:</b> mana, Energy Shield, resistances</li></ol>")
++card('red','<h2>How to fight</h2><p><b>Packs:</b> Orb, then Arc, then move.</p><p><b>Bosses:</b></p><ol><li>Mana Tempest</li><li>Orbs next to the boss</li><li>Arc, Arc, Arc</li><li>New Orbs when they vanish</li></ol><p class="when">Always dodge first and cast second.</p>')
++card('','<h2>Fix it fast</h2><p><b>No mana?</b> Turn Archmage off. Add mana and regeneration.</p><p><b>No storms?</b> You need more crit.</p><p><b>Dying?</b> Fix resistances, then add Energy Shield.</p><p><b>Conduit never fires?</b> Normal in maps. It’s mostly for bosses and tough rares.</p>')
++card('white',`<h2>Made By MULKMULKMULK</h2><p>with FACTS AND STATISTICS</p><p class="small">Sources: <a href="https://poe2db.tw/us/Arc">PoE2DB gem pages</a>, <a href="https://maxdps.com/poe2/builds/sorceress/arc-stormweaver">Arc and Archmage build</a>, <a href="https://cfnboost.com/blog/path-of-exile-2/guides/poe-2-sorceress-build-guide">Sorceress 1.0 guide</a>, <a href="https://mobalytics.gg/poe-2/builds/warp-stormweaver-budget-build-animeprincess">Conduit trigger build</a>, <a href="https://guides-factory.com/guides/poe2-stormweaver-spark-build">Alpha's Howl in 1.0</a></p><button id="top">Back to the start</button>`,'end'));
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches,C=[...F.children],go=i=>C[Math.max(0,Math.min(C.length-1,i))].scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+$('prog').innerHTML=C.map(()=>'<i></i>').join('');
+let cur=0;
+const mark=()=>{const m=F.scrollTop+F.clientHeight/2;cur=C.findLastIndex(c=>c.offsetTop<=m);if(cur<0)cur=0;[...$('prog').children].forEach((e,i)=>e.classList.toggle('on',i<=cur));$('prev').disabled=cur===0;$('next').disabled=cur===C.length-1;$('prev').style.visibility=cur?'':'hidden';$('next').style.visibility=cur<C.length-1?'':'hidden'};
+const play=()=>C.forEach((c,i)=>{const v=c.querySelector('video');if(!v)return;if(Math.abs(i-cur)<2&&!v.src&&!still){v.src=v.dataset.src;v.preload='auto'}if(i===cur&&!still&&!$('film').open)v.play().catch(()=>{});else v.pause()});
+let last=-1;const see=()=>{mark();if(cur!==last){last=cur;play()}};
+const tv=$('film').querySelector('video');$('watch').onclick=()=>{$('film').showModal();play();tv.currentTime=0;tv.play().catch(()=>{})};$('shut').onclick=()=>$('film').close();$('film').addEventListener('close',()=>{tv.pause();play()});
+F.addEventListener('scroll',see,{passive:true});see();
+$('next').onclick=()=>go(cur+1);$('prev').onclick=()=>go(cur-1);$('top').onclick=()=>go(0);
+addEventListener('keydown',e=>{if($('film').open)return;const d={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();go(cur+d)}});
+const K='teravolt-swipe';let D=[];try{D=JSON.parse(localStorage.getItem(K))||[]}catch{}
+const B=[...document.querySelectorAll('.done')],paint=()=>B.forEach(b=>{const o=D.includes(b.id);b.textContent=o?'✓ Done (tap to undo)':'Done';b.setAttribute('aria-pressed',o)});
+B.forEach((b,i)=>b.onclick=()=>{const o=D.includes(b.id);D=o?D.filter(x=>x!==b.id):[...D,b.id];try{localStorage.setItem(K,JSON.stringify(D))}catch{}paint();if(!o)setTimeout(()=>go(i+3),250)});paint();
+const T=['Arc chains and shocks everything.','Crit! A free Lightning Bolt drops.','The crit drops an Elemental Storm too.','Enough shocks: the giant bolt casts itself.'],G=[...document.querySelectorAll('.b')];let t=[];
+$('cast').onclick=()=>{t.forEach(clearTimeout);G.forEach(g=>g.classList.add('off'));t=T.map((c,i)=>setTimeout(()=>{G[i].classList.remove('off');$('cap').textContent=c},i*1300))};
+}</script></body></html>
